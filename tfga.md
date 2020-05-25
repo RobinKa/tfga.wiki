@@ -52,11 +52,11 @@ Examples:
 
 Args:
 
-    blade_name: name of the blade in the algebra (eg. “12”).
+    blade_name: name of the blade in the algebra (eg. “12”)
 
 Returns:
 
-    Representation to use for a given blade.
+    Representation to use for a given blade
 
 
 ### tfga.blades.is_blade_kind(blade_degrees: tensorflow.python.framework.ops.Tensor, kind: [<enum 'BladeKind'>, <class 'str'>], max_degree: int)
@@ -104,11 +104,11 @@ Returns an approximation of the exponential using a centered taylor series.
 
 Args:
 
-    order: order of the approximation.
+    order: order of the approximation
 
 Returns:
 
-    Approximation of exp(self).
+    Approximation of exp(self)
 
 
 #### approx_log(order: int)
@@ -117,11 +117,11 @@ taylor series. Only converges for multivectors where ||mv - 1|| < 1.
 
 Args:
 
-    order: order of the approximation.
+    order: order of the approximation
 
 Returns:
 
-    Approximation of log(self).
+    Approximation of log(self)
 
 
 #### approx_pow(x: numbers.Number, order: int)
@@ -131,11 +131,11 @@ using a centered taylor series.
 Args:
 
     x: power to raise the multivector to
-    order: order of the approximation.
+    order: order of the approximation
 
 Returns:
 
-    Approximation of pow(self, x).
+    Approximation of pow(self, x)
 
 
 #### approx_sqrt(order: int)
@@ -143,7 +143,7 @@ Returns an approximation of the square root using a centered taylor series.
 
 Args:
 
-    order: order of the approximation.
+    order: order of the approximation
 
 Returns:
 
@@ -171,7 +171,7 @@ See [https://en.wikipedia.org/wiki/Paravector#Clifford_conjugation](https://en.w
 
 Returns:
 
-    MultiVector after reversion() and grade_automorphism().
+    MultiVector after reversion() and grade_automorphism()
 
 
 #### get_kind_indices(kind: tfga.blades.BladeKind, invert: bool = False)
@@ -186,7 +186,7 @@ Args:
 Returns:
 
     boolean mask for whether this multivector’s
-    blade_indices are of kind.
+    blade_indices are of kind
 
 
 #### get_part(kind: tfga.blades.BladeKind)
@@ -200,7 +200,7 @@ Args:
 Returns:
 
     tf.Tensor based on this multivector which
-    has blade values of kind.
+    has blade values of kind
 
 
 #### get_part_mv(kind: tfga.blades.BladeKind)
@@ -214,7 +214,7 @@ Args:
 Returns:
 
     MultiVector based on this one which
-    has only blades of kind.
+    has only blades of kind
 
 
 #### grade_automorphism()
@@ -223,7 +223,7 @@ See [https://en.wikipedia.org/wiki/Paravector#Grade_automorphism](https://en.wik
 
 Returns:
 
-    MultiVector with odd grades negated.
+    MultiVector with odd grades negated
 
 
 #### int_pow(n: int)
@@ -236,7 +236,7 @@ Args:
 
 Returns:
 
-    MultiVector to the power of n.
+    MultiVector to the power of n
 
 
 #### inverse()
@@ -246,7 +246,7 @@ it exists.
 
 Returns:
 
-    inverted MultiVector.
+    inverted MultiVector
 
 
 #### is_pure_kind(kind: tfga.blades.BladeKind)
@@ -260,7 +260,7 @@ Args:
 Returns:
 
     Whether this multivector is purely of a given kind
-    and has no non-zero values for blades not of the kind.
+    and has no non-zero values for blades not of the kind
 
 
 #### property is_pure_scalar()
@@ -274,7 +274,7 @@ See [https://en.wikipedia.org/wiki/Paravector#Reversion_conjugation](https://en.
 
 Returns:
 
-    Grade-reversed MultiVector.
+    Grade-reversed MultiVector
 
 
 #### property scalar()
@@ -293,7 +293,7 @@ Example: mv with batch_shape[]
 
 Args:
 
-    Tiled MultiVector according to multiples.
+    Tiled MultiVector according to multiples
 
 
 #### property values_shape()
@@ -315,7 +315,7 @@ Returns:
 
     Copy of this multivector with optional changes made to its
     blade values or indices if blade_values or blade_indices
-    were set respectively.
+    were set respectively
 
 ## tfga.mv_ops module
 
@@ -403,7 +403,7 @@ Args:
 Returns:
 
     MultiVector of the algebra of kind with all its
-    blades set to fill_value.
+    blades set to fill_value
 
 
 #### get_kind_blade_indices(kind: tfga.blades.BladeKind)
@@ -433,7 +433,7 @@ Total number of blades in the algebra.
 
 #### ones(batch_shape: List[int], kind: tfga.blades.BladeKind = <BladeKind.MV: 'mv'>, dtype: tensorflow.python.framework.dtypes.DType = tf.float32)
 Returns a multivector of the algebra of a given kind with all its
-blades set to one.
+blades set to one
 
 Args:
 
@@ -444,7 +444,7 @@ Args:
 Returns:
 
     MultiVector of the algebra of kind with all its
-    blades set to one.
+    blades set to one
 
 
 #### zeros(batch_shape: List[int], kind: tfga.blades.BladeKind = <BladeKind.MV: 'mv'>, dtype: tensorflow.python.framework.dtypes.DType = tf.float32)
@@ -460,6 +460,6 @@ Args:
 Returns:
 
     MultiVector of the algebra of kind with all its
-    blades set to zero.
+    blades set to zero
 
 ## Module contents
