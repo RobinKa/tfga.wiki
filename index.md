@@ -1,5 +1,5 @@
 <!-- tfga documentation master file, created by
-sphinx-quickstart on Mon May 25 12:49:10 2020.
+sphinx-quickstart on Mon May 25 12:54:52 2020.
 You can adapt this file completely to your liking, but it should at least
 contain the root `toctree` directive. -->
 # Welcome to tfga’s documentation!
