@@ -88,7 +88,7 @@ as elements of the GeometricAlgebra for
 computation.
 
 
-### class tfga.mv.MultiVector(blade_values, blade_indices, algebra)
+### class tfga.mv.MultiVector(blade_values: tf.Tensor, blade_indices: tf.Tensor, algebra: GeometricAlgebra)
 Bases: `object`
 
 Elements of a geometric algebra used for computation.
@@ -122,32 +122,6 @@ Args:
 Returns:
 
     Approximation of log(self)
-
-
-#### approx_pow(x: numbers.Number, order: int)
-Returns an approximation of the multivector to the power of x
-using a centered taylor series.
-
-Args:
-
-    x: power to raise the multivector to
-    order: order of the approximation
-
-Returns:
-
-    Approximation of pow(self, x)
-
-
-#### approx_sqrt(order: int)
-Returns an approximation of the square root using a centered taylor series.
-
-Args:
-
-    order: order of the approximation
-
-Returns:
-
-    Approximation of sqrt(self).
 
 
 #### property batch_shape()
