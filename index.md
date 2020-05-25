@@ -1,5 +1,5 @@
 <!-- tfga documentation master file, created by
-sphinx-quickstart on Mon May 25 13:05:11 2020.
+sphinx-quickstart on Mon May 25 15:08:34 2020.
 You can adapt this file completely to your liking, but it should at least
 contain the root `toctree` directive. -->
 # Welcome to tfga’s documentation!
@@ -11,7 +11,13 @@ contain the root `toctree` directive. -->
     * Submodules
 
 
+    * tfga.blades module
+
+
     * tfga.cayley module
+
+
+    * tfga.mv module
 
 
     * tfga.mv_ops module
