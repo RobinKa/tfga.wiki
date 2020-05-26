@@ -148,6 +148,14 @@ Returns:
     MultiVector after reversion() and grade_automorphism()
 
 
+#### dual()
+Returns the dual of the MultiVector.
+
+Returns:
+
+    Dual of the MultiVector
+
+
 #### get_kind_indices(kind: tfga.blades.BladeKind, invert: bool = False)
 Finds a boolean mask for whether this multivector’s blade
 indices are of a given kind.
@@ -241,6 +249,8 @@ Returns:
 Whether the multivector is a pure scalar and has no
 other non-zero blade values.
 
+
+#### regressive_prod(other)
 
 #### reversion()
 Returns the grade-reversed multivector.
@@ -361,6 +371,30 @@ vectors in the algebra. Used for calculating the
 geometric product:
 
 a \* b = a @ (b @ cayley)
+
+
+#### property cayley_inner()
+
+
+```
+`
+```
+
+Analagous to cayley but for inner product.
+
+
+#### property cayley_outer()
+
+
+```
+`
+```
+
+Analagous to cayley but for outer product.
+
+
+#### property dual_blade_indices()
+Indices of the dual blade of the blade indices.
 
 
 #### fill(batch_shape: List[int], fill_value: numbers.Number, kind=<BladeKind.MV: 'mv'>)
