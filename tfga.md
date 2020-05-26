@@ -250,7 +250,18 @@ Whether the multivector is a pure scalar and has no
 other non-zero blade values.
 
 
-#### regressive_prod(other)
+#### reg_prod(other: tfga.mv.MultiVector)
+Returns the regressive product of the multivector and
+another multivector.
+
+Args:
+
+    other: object to take regressive product with
+
+Returns:
+
+    regressive product of multivector and other
+
 
 #### reversion()
 Returns the grade-reversed multivector.
@@ -306,13 +317,13 @@ Returns:
 Operations on multivectors used internally.
 
 
-### tfga.mv_ops.mv_add(a_blade_indices, a_blade_values, b_blade_indices, b_blade_values)
+### tfga.mv_ops.mv_add(a_blade_indices: tensorflow.python.framework.ops.Tensor, a_blade_values: tensorflow.python.framework.ops.Tensor, b_blade_indices: tensorflow.python.framework.ops.Tensor, b_blade_values: tensorflow.python.framework.ops.Tensor)
 
-### tfga.mv_ops.mv_equal(a_blade_indices, a_blade_values, b_blade_indices, b_blade_values)
+### tfga.mv_ops.mv_equal(a_blade_indices: tensorflow.python.framework.ops.Tensor, a_blade_values: tensorflow.python.framework.ops.Tensor, b_blade_indices: tensorflow.python.framework.ops.Tensor, b_blade_values: tensorflow.python.framework.ops.Tensor)
 
 ### tfga.mv_ops.mv_grade_automorphism(a_blade_indices, a_blade_values, algebra_blade_degrees)
 
-### tfga.mv_ops.mv_multiply(a_blade_indices, a_blade_values, b_blade_indices, b_blade_values, cayley)
+### tfga.mv_ops.mv_multiply(a_blade_indices: tensorflow.python.framework.ops.Tensor, a_blade_values: tensorflow.python.framework.ops.Tensor, b_blade_indices: tensorflow.python.framework.ops.Tensor, b_blade_values: tensorflow.python.framework.ops.Tensor, cayley: tensorflow.python.framework.ops.Tensor)
 
 ### tfga.mv_ops.mv_reversion(a_blade_indices, a_blade_values, algebra_blade_degrees)
 ## tfga.tfga module
@@ -350,6 +361,10 @@ List of basis vectors as multivectors.
 
 #### property blade_degrees()
 List of blade-degree for each blade in the algebra.
+
+
+#### property blade_mvs()
+List of all blade multivectors in the algebra.
 
 
 #### property blades()
@@ -394,7 +409,11 @@ Analagous to cayley but for outer product.
 
 
 #### property dual_blade_indices()
-Indices of the dual blade of the blade indices.
+Indices of the dual blades for each blade.
+
+
+#### property dual_blade_signs()
+Signs of the dual blades for each blade.
 
 
 #### fill(batch_shape: List[int], fill_value: numbers.Number, kind=<BladeKind.MV: 'mv'>)
