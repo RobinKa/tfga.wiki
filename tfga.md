@@ -434,22 +434,10 @@ a \* b = a @ (b @ cayley)
 
 
 #### property cayley_inner()
-
-
-```
-`
-```
-
 Analagous to cayley but for inner product.
 
 
 #### property cayley_outer()
-
-
-```
-`
-```
-
 Analagous to cayley but for outer product.
 
 
@@ -476,6 +464,22 @@ Returns:
 
     MultiVector of the algebra of kind with all its
     blades set to fill_value
+
+
+#### from_tensor(tensor: tensorflow.python.framework.ops.Tensor, blade_indices: tensorflow.python.framework.ops.Tensor)
+Creates a multivector from a tf.Tensor and blade indices.
+The blade indices have to align with the last axis of the tensor.
+
+Args:
+
+    tensor: tf.Tensor to take as values for a multivector
+    blade_indices: Blade indices corresponding to the tensor. Can
+    be obtained from blade names eg. using get_kind_blade_indices()
+    or as indices from the blades list property.
+
+Returns:
+
+    MultiVector from tensor and blade indices
 
 
 #### get_kind_blade_indices(kind: tfga.blades.BladeKind)
