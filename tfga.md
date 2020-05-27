@@ -27,6 +27,20 @@ Kind of blade depending on its degree.
 
 #### VECTOR( = 'vector')
 
+### tfga.blades.get_blade_indices_from_names(blade_names: List[str], all_blade_names: List[str])
+Finds blade indices for given blade names in a list of blade names.
+
+Args:
+
+    blade_names: Blade names to return indices for. May be unnormalized.
+    all_blade_names: Blade names to use as index
+
+Returns:
+
+    Blade indices for given blade names in a list of blade names in
+    the same order as passed.
+
+
 ### tfga.blades.get_blade_of_kind_indices(blade_degrees: tensorflow.python.framework.ops.Tensor, kind: tfga.blades.BladeKind, max_degree: int, invert: bool = False)
 Finds a boolean mask for whether blades are of a given kind.
 
@@ -57,6 +71,20 @@ Args:
 Returns:
 
     Representation to use for a given blade
+
+
+### tfga.blades.get_normal_ordered(blade_name: str)
+Returns the normal ordered blade name and its sign.
+Example: 21 => -1, 12
+
+Args:
+
+    blade_name: Blade name for which to return normal ordered
+    name and sign
+
+Returns:
+
+    Sign and normal ordered blade name
 
 
 ### tfga.blades.is_blade_kind(blade_degrees: tensorflow.python.framework.ops.Tensor, kind: [<enum 'BladeKind'>, <class 'str'>], max_degree: int)
@@ -171,34 +199,6 @@ Returns:
     blade_indices are of kind
 
 
-#### get_part(kind: tfga.blades.BladeKind)
-Returns a tf.Tensor based on this multivector
-with blade values of a given kind
-
-Args:
-
-    kind: kind of blades to keep
-
-Returns:
-
-    tf.Tensor based on this multivector which
-    has blade values of kind
-
-
-#### get_part_mv(kind: tfga.blades.BladeKind)
-Returns a new multivector based on this one which
-has only blades of a given kind.
-
-Args:
-
-    kind: kind of blades to keep
-
-Returns:
-
-    MultiVector based on this one which
-    has only blades of kind
-
-
 #### grade_automorphism()
 Returns the multivector with odd grades negated.
 See [https://en.wikipedia.org/wiki/Paravector#Grade_automorphism](https://en.wikipedia.org/wiki/Paravector#Grade_automorphism).
@@ -250,6 +250,20 @@ Whether the multivector is a pure scalar and has no
 other non-zero blade values.
 
 
+#### mv_of_kind(kind: tfga.blades.BladeKind)
+Returns a new multivector based on this one which
+has only blades of a given kind.
+
+Args:
+
+    kind: kind of blades to keep
+
+Returns:
+
+    MultiVector based on this one which
+    has only blades of kind
+
+
 #### reg_prod(other: tfga.mv.MultiVector)
 Returns the regressive product of the multivector and
 another multivector.
@@ -277,7 +291,38 @@ Scalar part of this multivector as tf.Tensor.
 
 
 #### property scalar_mv()
-Scalar part of this multivector as new MultiVector.
+New multivector with only the scalar part of this multivector.
+
+
+#### tensor(blade_names: Union[str, List[str]])
+Returns a tf.Tensor with the given blades on the last axis
+in the same order. Blade names can be unnormalized and will have
+correct sign on the output.
+
+Args:
+
+    blade_names: Blade name or list of blade names to build a
+    tensor for. Can be unnormalized and will return correct sign.
+    Can contain duplicate blade names.
+
+Returns:
+
+    tf.Tensor with the given blades on the last axis
+    in the same order
+
+
+#### tensor_of_kind(kind: tfga.blades.BladeKind)
+Returns a tf.Tensor based on this multivector
+with blade values of a given kind.
+
+Args:
+
+    kind: kind of blades to keep
+
+Returns:
+
+    tf.Tensor based on this multivector which
+    has blade values of kind
 
 
 #### tile(multiples: List[int])
