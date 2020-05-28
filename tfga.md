@@ -28,7 +28,9 @@ Kind of blade depending on its degree.
 #### VECTOR( = 'vector')
 
 ### tfga.blades.get_blade_indices_from_names(blade_names: List[str], all_blade_names: List[str])
-Finds blade indices for given blade names in a list of blade names.
+Finds blade signs and indices for given blade names in a list of blade
+names. Blade names can be unnormalized and their correct sign will be
+returned.
 
 Args:
 
@@ -37,8 +39,8 @@ Args:
 
 Returns:
 
-    Blade indices for given blade names in a list of blade names in
-    the same order as passed.
+    blade_signs: signs for the passed blades in same order as passed
+    blade_indices: blade indices in the same order as passed
 
 
 ### tfga.blades.get_blade_of_kind_indices(blade_degrees: tensorflow.python.framework.ops.Tensor, kind: tfga.blades.BladeKind, max_degree: int, invert: bool = False)
@@ -84,7 +86,8 @@ Args:
 
 Returns:
 
-    Sign and normal ordered blade name
+    sign: sign of the blade
+    blade_name: normalized name of the blade
 
 
 ### tfga.blades.is_blade_kind(blade_degrees: tensorflow.python.framework.ops.Tensor, kind: [<enum 'BladeKind'>, <class 'str'>], max_degree: int)
@@ -447,6 +450,18 @@ Indices of the dual blades for each blade.
 
 #### property dual_blade_signs()
 Signs of the dual blades for each blade.
+
+
+#### e(\*blades: List[str])
+Returns a multivector with the given blades set to 1.
+
+Args:
+
+    blades: list of blade names, can be unnormalized
+
+Returns:
+
+    MultiVector with blades set to 1
 
 
 #### fill(batch_shape: List[int], fill_value: numbers.Number, kind=<BladeKind.MV: 'mv'>)
